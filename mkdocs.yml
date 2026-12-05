@@ -118,6 +118,7 @@ nav:
       - decisions/0016-firmware-two-kinds.md
       - decisions/0017-calendar-and-contacts-data.md
       - decisions/0018-secrets.md
+      - decisions/0019-app-identity.md
   - Dead ends: dead-ends/index.md
   - Contributing:
       - contributing/writing-docs.md
