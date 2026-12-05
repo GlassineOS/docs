@@ -24,10 +24,11 @@ have to share one tree.
   own, but services that expect a reverse-DNS id do not accept it.
 - **An app gets its identity from one launch helper.** It puts the new process into a
   control group named `app-glassine-<App.Id>-<n>.scope`, the same form as on systems with
-  systemd, and then runs the app. The launcher uses it for every app it starts. Whatever
-  else starts an app that needs an identity uses it too: the session for the home app, a
-  session-bus service file, a command-line tool. A command-line tool has an app id and
-  an entry of its own, which the launcher does not show.
+  systemd, and then runs the app. Everything that starts an app uses it: the launcher,
+  the session for the home app and for the key bindings that start an app, the
+  session-bus service file of an app, and a command-line tool. A command-line tool has
+  an app id and an entry of its own, which the launcher does not show. Services of the
+  session are not apps and are started without it.
 - **A service reads the caller's id from the name of the last group in the caller's
   group path**, wherever that group is in the tree. A Flatpak sandbox's own record comes
   first. A process in neither has no app id.
@@ -67,12 +68,12 @@ have to share one tree.
 - An app that another app starts directly, not through the helper, stays in its
   starter's group and counts as that app. A command from a terminal is the terminal,
   unless the command uses the helper itself.
-- A start that does not use the helper and does not come from an app has no id: a key
-  binding of the compositor, or a session-bus service file that runs the program
-  directly. Services refuse such a process, and it works as before in every other way.
-- An app whose desktop entry is not named after the id it uses on the bus has to rename
-  the entry. Favourites and per-app settings that are stored under the old name don't
-  follow.
+- A start that does not use the helper and does not come from an app has no id, for
+  example a session-bus service file of another project that runs its program directly.
+  Services refuse such a process, and it works as before in every other way.
+- GlassineOS's own apps have entries named after their ids (`org.glassine.Planner`,
+  `org.glassine.Settings`). When an entry is renamed, the package that renames it carries
+  the person's favourites and per-app settings over to the new name on upgrade.
 - In the unboosted front priority an app's group can become a scheduling unit of its
   own. That depends on where the session runs in the tree, and it can change how CPU
   time is shared between the apps in front and the desktop. With the foreground boost
