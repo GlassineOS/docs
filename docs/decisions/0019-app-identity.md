@@ -22,11 +22,12 @@ have to share one tree.
   app has a reverse-DNS id ([0004](0004-domain-and-ids.md)), and uses the same id as its
   name on the session bus. An entry with another kind of name still gets a group of its
   own, but services that expect a reverse-DNS id do not accept it.
-- **Every app start goes through one launch helper.** It puts the new process into a
+- **An app gets its identity from one launch helper.** It puts the new process into a
   control group named `app-glassine-<App.Id>-<n>.scope`, the same form as on systems with
-  systemd, and then runs the app. The launcher, the session's own starts, session-bus
-  service files and command-line tools all use this helper. A command-line tool has an
-  app id and an entry of its own, which the launcher does not show.
+  systemd, and then runs the app. The launcher uses it for every app it starts. Whatever
+  else starts an app that needs an identity uses it too: the session for the home app, a
+  session-bus service file, a command-line tool. A command-line tool has an app id and
+  an entry of its own, which the launcher does not show.
 - **A service reads the caller's id from the name of the last group in the caller's
   group path**, wherever that group is in the tree. A Flatpak sandbox's own record comes
   first. A process in neither has no app id.
@@ -66,6 +67,9 @@ have to share one tree.
 - An app that another app starts directly, not through the helper, stays in its
   starter's group and counts as that app. A command from a terminal is the terminal,
   unless the command uses the helper itself.
+- A start that does not use the helper and does not come from an app has no id: a key
+  binding of the compositor, or a session-bus service file that runs the program
+  directly. Services refuse such a process, and it works as before in every other way.
 - An app whose desktop entry is not named after the id it uses on the bus has to rename
   the entry. Favourites and per-app settings that are stored under the old name don't
   follow.
