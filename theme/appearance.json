@@ -109,6 +109,41 @@
           "slot": "third"
         }
       ]
+    },
+    "scrapbook": {
+      "label": "Scrapbook",
+      "tag": "The journal: marker, pencil, washi tape.",
+      "words": {
+        "search": "Where did I put it?",
+        "toc": "On this page",
+        "previous": "← Back a page",
+        "next": "Next page →",
+        "copy": "Copy",
+        "pen": "Marker",
+        "caution": "Careful!",
+        "menu": "Make it yours",
+        "menu-title": "Make it yours"
+      },
+      "pens": [
+        {
+          "pen": 1,
+          "id": "berry",
+          "label": "Berry",
+          "slot": "house"
+        },
+        {
+          "pen": 2,
+          "id": "forest",
+          "label": "Forest",
+          "slot": "second"
+        },
+        {
+          "pen": 3,
+          "id": "denim",
+          "label": "Denim",
+          "slot": "third"
+        }
+      ]
     }
   },
   "schemes": {

@@ -1,17 +1,18 @@
 /* =====================================================================================
    GlassineOS documentation theme, on top of Material for MkDocs.
 
-   One structure, three voices. White (the instrument: IBM Plex, keycap edges, a pen
+   One structure, four voices. White (the instrument: IBM Plex, keycap edges, a pen
    layer of hand-drawn marks), Editorial (the journal: Source Serif, rules, frames,
-   small capitals) and Stationery (the desk: EB Garamond, leather, gold, laid paper,
-   all in flat colours). This file is the structure and the White voice; voices.css
-   composes the site's per-voice parts and changes the shapes for the other two.
+   small capitals), Stationery (the desk: EB Garamond, leather, gold, laid paper, all in
+   flat colours) and Scrapbook (the journal: Nunito, felt marker, pencil outlines, washi
+   tape). This file is the structure and the White voice; voices.css composes the site's
+   per-voice parts and changes the shapes for the others.
 
    Every colour, font, type size and spacing comes from Interleaf's web form
    (assets/webform/, GlassineOS/ui at the version in theme/ui.ref): the tokens
    (--paper, --ink, --pen, --highlight, --grey-N, --space-N, ...) and the voices'
    variables of bundle.css (--v-text, --v-body, --v-h1, ...). Attributes on <body>:
-   data-theme=<voice>-<scheme> (white-paper ... stationery-eink) and data-pen=1|2|3,
+   data-theme=<voice>-<scheme> (white-paper ... scrapbook-eink) and data-pen=1|2|3,
    next to Material's data-md-color-scheme=paper|night|eink. E-ink is greys only.
    No animations or transitions anywhere: the docs are read on e-ink screens.
    ===================================================================================== */
@@ -642,13 +643,17 @@ body {
   outline-offset: 2px;
 }
 
+.gl-options--voice {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 /* Voice: a card in that voice's own paper, ink and face. Its own text colours come
    from the card's data attributes, not from the page. */
 .gl-option--voice {
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
-  min-height: 124px;
+  min-height: 112px;
   padding: 12px 14px;
   background: var(--paper);
   color: var(--ink);
@@ -925,6 +930,7 @@ body {
   }
 
   .gl-options--voice {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 

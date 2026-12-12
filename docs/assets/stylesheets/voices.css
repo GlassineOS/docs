@@ -1,12 +1,13 @@
 /* =====================================================================================
-   Voices: what Editorial and Stationery draw differently from White.
+   Voices: what Editorial, Stationery and Scrapbook draw differently from White.
 
    Colours, fonts, type sizes, spacing and the voices' own variables (--v-*) come from
    Interleaf's web form (assets/webform/tokens.css and bundle.css), chosen by data-theme
    and data-pen on <body>. This file first composes the site's own parts (the header,
    the code blocks, the navigation, the Appearance panel) from those variables, then
    changes the shapes: section numbers, rules, marks in the margin, the frames of
-   admonitions, and the leather desk of Stationery. It names no colour or font of its
+   admonitions, the leather desk of Stationery, and Scrapbook's
+   pencil outlines and washi tape. It names no colour or font of its
    own; the few literal shadows and the paper's grain are the ones bundle.css draws.
    ===================================================================================== */
 
@@ -210,6 +211,39 @@
 
   --gl-foot-fg: var(--on-accent-soft);
   --gl-foot-link: var(--on-accent);
+}
+
+[data-theme^="scrapbook"] {
+  --gl-lead-size: calc(var(--v-body) + 2px);
+  --gl-strong-weight: 700;
+  --gl-brand-weight: 700;
+  --gl-brand-spacing: 0;
+  --gl-num-size: calc(var(--v-h2) * 0.72);
+  --gl-note-prefix: "\2665\FE0E  ";
+  --gl-radius-code: var(--v-card-radius);
+  --gl-option-radius: var(--v-ui-radius);
+  --gl-summary-radius: var(--v-ui-radius);
+
+  --gl-edge-field: none;
+  --gl-edge-pop: none;
+  --gl-summary-edge: none;
+
+  --gl-rule-line: 2px solid transparent;
+  --gl-th-bottom: 2px solid transparent;
+  --gl-th-colour: var(--ink);
+  --gl-td-last: 2px solid transparent;
+
+  --gl-code-border: 0 solid transparent;
+  --gl-code-head: 2px solid transparent;
+
+  --gl-nav-sep: 2px solid transparent;
+  --gl-nav-on-bg: var(--pencil-mark) 0 0 / 100% 100% no-repeat;
+  --gl-nav-on-radius: 0;
+  --gl-nav-on-rotate: -0.6deg;
+
+  --gl-link-band: var(--pencil-under) 0 100% / 240px 7px repeat-x;
+  --gl-link-hover: var(--pencil-under) 0 100% / 240px 9px repeat-x;
+  --gl-mark: var(--pencil-mark) 0 0 / 100% 100% no-repeat;
 }
 
 /* E-ink: patterns and drop shadows go, as in bundle.css; edges become flat lips. */
@@ -741,4 +775,241 @@
 /* The search results open on paper, so the field's cream and the leather stay out. */
 [data-theme^="stationery"] .md-search__overlay {
   background-color: rgba(0, 0, 0, 0.35);
+}
+
+/* ---- Scrapbook ------------------------------------------------------------------------ */
+
+/* The journal: ivory paper with a dot grid, a pencil line round every box and along every
+   rule (the pictures --pencil-* of tokens.css), highlighter and stickers in the markers'
+   hues, which take turns. On e-ink the paper is plain. */
+:is([data-theme="scrapbook-paper"], [data-theme="scrapbook-night"]) .md-container {
+  background: radial-gradient(circle, color-mix(in srgb, var(--rule) 60%, var(--paper)) 0.9px, transparent 1.3px) 0 0 / 22px 22px, var(--paper);
+}
+
+[data-theme="scrapbook-eink"] .md-container {
+  background: var(--paper);
+}
+
+/* The bar and the footer are kraft card; the bar's lower edge is cut with scissors. */
+[data-theme^="scrapbook"] .md-header {
+  border-bottom: 0;
+}
+
+[data-theme^="scrapbook"] .md-header::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background: var(--v-bar-bg);
+  -webkit-mask: var(--pencil-scallops) 0 100% / 240px 9px round no-repeat;
+  mask: var(--pencil-scallops) 0 100% / 240px 9px round no-repeat;
+  pointer-events: none;
+}
+
+/* Boxes the pencil goes round: large ones, then controls. */
+[data-theme^="scrapbook"] .gl-pop,
+[data-theme^="scrapbook"] .md-typeset .gl-cards a,
+[data-theme^="scrapbook"] .md-typeset .highlight,
+[data-theme^="scrapbook"] .md-typeset > pre,
+[data-theme^="scrapbook"] .md-typeset a.gl-pagination__link,
+[data-theme^="scrapbook"] .md-typeset .mermaid,
+.gl-option--voice[data-theme^="scrapbook"] {
+  border: 0 solid transparent;
+  border-image: var(--pencil-card) 33 / 33px / 3px stretch;
+  box-shadow: none;
+}
+
+
+[data-theme^="scrapbook"] .md-search__form,
+[data-theme^="scrapbook"] .gl-pop__close,
+[data-theme^="scrapbook"] .gl-appearance__button,
+[data-theme^="scrapbook"] .gl-option:not(.gl-option--voice),
+[data-theme^="scrapbook"] .md-typeset details > summary,
+[data-theme^="scrapbook"] .md-typeset :is(.md-code__button, .md-clipboard),
+[data-theme^="scrapbook"] .md-typeset .gl-verified {
+  border: 0 solid transparent;
+  border-image: var(--pencil-btn) 19 / 19px / 3px stretch;
+  box-shadow: none;
+}
+
+[data-theme^="scrapbook"] .gl-option__input:checked + .gl-option:not(.gl-option--voice),
+[data-theme^="scrapbook"] .gl-option__input:checked + .gl-option__sink + .gl-option {
+  background: var(--highlight);
+  box-shadow: none;
+}
+
+[data-theme^="scrapbook"] .md-typeset .gl-untested {
+  border: 0 solid transparent;
+  border-image: var(--pencil-dash) 19 / 19px / 3px round;
+}
+
+/* The title over a squiggle; sections over a highlighter swipe, their number on a round
+   sticker, both in the next marker's hue. */
+[data-theme^="scrapbook"] .md-typeset h1 {
+  position: relative;
+  padding-bottom: 24px;
+  border-bottom: 0;
+}
+
+[data-theme^="scrapbook"] .md-typeset h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background: var(--decor-rule);
+  -webkit-mask: var(--pencil-squiggle) 0 50% / 1440px 14px repeat-x;
+  mask: var(--pencil-squiggle) 0 50% / 1440px 14px repeat-x;
+}
+
+/* Beside the drawing on the home page the squiggle ends before it. */
+@media screen and (min-width: 60em) {
+  [data-theme^="scrapbook"] .md-content__inner:has(.gl-hero-art) > h1::after {
+    right: 290px;
+  }
+}
+
+[data-theme^="scrapbook"] .md-content__inner > h2 {
+  --gl-hue: var(--decor-sun);
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  isolation: isolate;
+  padding-left: 54px;
+}
+
+[data-theme^="scrapbook"] .md-content__inner > h2:nth-of-type(5n + 2) { --gl-hue: var(--decor-leaf); }
+[data-theme^="scrapbook"] .md-content__inner > h2:nth-of-type(5n + 3) { --gl-hue: var(--decor-sky); }
+[data-theme^="scrapbook"] .md-content__inner > h2:nth-of-type(5n + 4) { --gl-hue: var(--decor-clay); }
+[data-theme^="scrapbook"] .md-content__inner > h2:nth-of-type(5n + 5) { --gl-hue: var(--decor-plum); }
+
+[data-theme^="scrapbook"] .md-content__inner > h2::before {
+  left: 0;
+  width: 40px;
+  height: 38px;
+  margin-top: -19px;
+  border-radius: 50%;
+  background: var(--gl-hue);
+  color: var(--decor-line);
+}
+
+[data-theme^="scrapbook"] .md-content__inner > h2::after,
+[data-theme^="scrapbook"] .md-content__inner > h2:nth-of-type(even)::after {
+  z-index: -1;
+  left: 30px;
+  right: -10px;
+  top: auto;
+  bottom: 0;
+  width: auto;
+  height: 0.52em;
+  margin: 0;
+  background: color-mix(in srgb, var(--gl-hue) 62%, var(--paper));
+  -webkit-mask: var(--pencil-swipe) 0 0 / 100% 100% no-repeat;
+  mask: var(--pencil-swipe) 0 0 / 100% 100% no-repeat;
+}
+
+[data-theme="scrapbook-night"] .md-content__inner > h2::after {
+  background: color-mix(in srgb, var(--gl-hue) 38%, var(--paper));
+}
+
+[data-theme="scrapbook-eink"] .md-content__inner > h2::after {
+  background: var(--highlight);
+}
+
+[data-theme^="scrapbook"] .md-typeset hr {
+  height: 14px;
+  background: var(--decor-rule);
+  -webkit-mask: var(--pencil-squiggle) 0 50% / 1440px 14px repeat-x;
+  mask: var(--pencil-squiggle) 0 50% / 1440px 14px repeat-x;
+}
+
+/* Pencil rules: under a table's rows, its head and its end; under a code block's title. */
+[data-theme^="scrapbook"] .md-typeset table:not([class]) td {
+  border-bottom: 2px solid transparent;
+}
+
+[data-theme^="scrapbook"] .md-typeset table:not([class]) tbody tr {
+  background: var(--pencil-line-soft) 0 100% / 100% 4px no-repeat;
+}
+
+[data-theme^="scrapbook"] .md-typeset table:not([class]) :is(thead tr, tbody tr:last-child, tbody tr:last-child:hover) {
+  background: var(--pencil-line) 0 100% / 100% 6px no-repeat;
+}
+
+[data-theme^="scrapbook"] .md-typeset .highlight span.filename {
+  border-image: var(--pencil-line) 0 0 6 0 / 0 0 6px 0 / 2px stretch;
+}
+
+[data-theme^="scrapbook"] .md-typeset .highlight .hll {
+  background: var(--pencil-mark) 0 0 / 100% 100% no-repeat;
+}
+
+[data-theme^="scrapbook"] .md-typeset .highlight pre {
+  margin: 0 6px;
+}
+
+/* Admonitions: a pencil outline (dashed for a tip, pressed hard for danger), the title on
+   a strip of washi tape in the type's hue. */
+[data-theme^="scrapbook"] .md-typeset .admonition {
+  margin-top: 44px;
+  padding: 0 22px 18px;
+  background: var(--paper);
+  border: 0 solid transparent;
+  border-radius: var(--v-card-radius);
+  border-image: var(--pencil-card) 33 / 33px / 3px stretch;
+  box-shadow: none;
+}
+
+[data-theme^="scrapbook"] .md-typeset .admonition:is(.tip, .hint, .important) {
+  border-image: var(--pencil-dash) 19 / 19px / 3px round;
+}
+
+[data-theme^="scrapbook"] .md-typeset .admonition:is(.danger, .error, .failure, .fail, .missing, .bug) {
+  border-image-source: var(--pencil-heavy);
+}
+
+[dir][data-theme^="scrapbook"] .md-typeset .admonition[class] > .admonition-title {
+  position: relative;
+  top: 0;
+  left: -2px;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: -18px 0 10px;
+  padding: 5px 20px;
+  font-family: var(--v-label);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--decor-line);
+  background: var(--decor-sky) !important;
+  border: 0;
+  border-radius: 0;
+  transform: rotate(-1deg);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 17%, 100% 34%, calc(100% - 4px) 50%, 100% 67%, calc(100% - 6px) 84%, 100% 100%, 0 100%, 5px 84%, 0 67%, 4px 50%, 0 34%, 6px 17%);
+}
+
+[data-theme^="scrapbook"] .md-typeset .admonition[class] > .admonition-title::before {
+  content: none;
+}
+
+[dir][data-theme^="scrapbook"] .md-typeset .admonition:is(.warning, .caution, .attention) > .admonition-title {
+  background: var(--decor-sun) !important;
+}
+
+[dir][data-theme^="scrapbook"] .md-typeset .admonition:is(.tip, .hint, .important, .success, .check, .done) > .admonition-title {
+  background: var(--decor-leaf) !important;
+}
+
+[dir][data-theme^="scrapbook"] .md-typeset .admonition:is(.question, .help, .faq, .example, .quote, .cite) > .admonition-title {
+  background: var(--decor-plum) !important;
+}
+
+[dir][data-theme^="scrapbook"] .md-typeset .admonition:is(.danger, .error, .failure, .fail, .missing, .bug) > .admonition-title {
+  color: var(--on-accent);
+  background: var(--pen) !important;
 }
