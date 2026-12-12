@@ -2387,9 +2387,18 @@ body {
 .md-typeset .gl-cards a[data-gl-icon="devices"] { --gl-card-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 3h16a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM15 26h4'/></svg>"); }
 .md-typeset .gl-cards a[data-gl-icon="guides"] { --gl-card-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7c5-2 9-2 13 1 4-3 8-3 13-1v20c-5-2-9-2-13 1-4-3-8-3-13-1zM17 8v20'/></svg>"); }
 .md-typeset .gl-cards a[data-gl-icon="architecture"] { --gl-card-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 28h24M8 28V14l9-8 9 8v14M13 28v-8h8v8'/></svg>"); }
+.md-typeset .gl-cards a[data-gl-icon="components"] { --gl-card-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 5h10v10H5zM19 5h10v10H19zM5 19h10v10H5zM19 24h10'/></svg>"); }
 .md-typeset .gl-cards a[data-gl-icon="decisions"] { --gl-card-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 17l6 6L27 9'/></svg>"); }
 .md-typeset .gl-cards a[data-gl-icon="dead-ends"] { --gl-card-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 17h14M14 9l-8 8 8 8M26 6v22'/></svg>"); }
 .md-typeset .gl-cards a[data-gl-icon="writing"] { --gl-card-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 5l7 7L13 28H6v-7zM18 9l7 7'/></svg>"); }
+
+/* ---- Source line of pages from other repositories (hooks/components.py) ------------------ */
+
+.md-typeset .gl-from {
+  margin-top: 40px;
+  font-size: 0.8em;
+  color: var(--md-default-fg-color--light);
+}
 
 /* ---- Pagination ------------------------------------------------------------------------- */
 

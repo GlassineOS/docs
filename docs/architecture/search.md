@@ -28,9 +28,10 @@ flowchart LR
 **Build.** The docs build runs the MkDocs plugin `glassine-search`. It splits every
 rendered page at its headings; a chunk's ID names its source, commit, page and heading
 anchor (`docs@<commit>:docs/guides/qualcomm-boot-and-edl.md#3-enter-edl`; the page is
-its path in the repository, folder included). Besides this site, it indexes the
-documentation folders of the public repositories listed in `search-sources.toml`, each
-at a pinned commit. It then builds a BM25 keyword index and embeds each chunk twice:
+its path in the repository, folder included). The site also shows the documentation
+folders of the public repositories listed in `search-sources.toml` as pages under
+`components/` ([decision 0012](../decisions/0012-where-documentation-lives.md)), so they
+are indexed as pages of the site. It then builds a BM25 keyword index and embeds each chunk twice:
 
 | Profile | Model | Vectors | Used by |
 |---|---|---|---|
@@ -71,13 +72,12 @@ pip install "git+https://github.com/GlassineOS/search"
 glassine-docs search "how do I get back into recovery" [--profile transformer|static] [-k N] [--json]
 ```
 
-- The plugin's settings in `mkdocs.yml` (`related_profile`, `related_count`,
-  `sources_file`).
+- The plugin's settings in `mkdocs.yml` (`related_profile`, `related_count`).
 
 ## Open questions
 
 - The static model is 8 MB, most of it the int8 table; a 4-bit table would halve it.
-- [Decision 0012](../decisions/0012-where-documentation-lives.md) lets the index span the
-  documentation folders of listed public repositories. Repositories that have no
-  documentation folder yet are not indexed.
+- [Decision 0012](../decisions/0012-where-documentation-lives.md) puts the documentation
+  folders of listed public repositories on the site. Repositories that have no
+  documentation folder yet are not on it.
 - Search quality is checked by hand on a few queries; there is no test set yet.

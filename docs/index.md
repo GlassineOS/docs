@@ -24,6 +24,7 @@ mainline kernel, an e-ink display engine written for these panels, and a
 - [**Devices** <span class="gl-card__text">Is my tablet supported?</span>](devices/index.md){ .gl-card--featured data-gl-icon="devices" }
 - [**Guides** <span class="gl-card__text">How Boox devices boot, flash and recover.</span>](guides/index.md){ data-gl-icon="guides" }
 - [**Architecture** <span class="gl-card__text">How GlassineOS is built.</span>](architecture/index.md){ data-gl-icon="architecture" }
+- [**Components** <span class="gl-card__text">The documentation of the code repositories.</span>](components/index.md){ data-gl-icon="components" }
 - [**Decisions** <span class="gl-card__text">Why things are the way they are.</span>](decisions/index.md){ data-gl-icon="decisions" }
 - [**Dead ends** <span class="gl-card__text">Failed approaches, so you skip them.</span> <span class="gl-note">read this one!</span>](dead-ends/index.md){ .gl-card--tilt data-gl-icon="dead-ends" }
 - [**Writing docs** <span class="gl-card__text">Write or fix documentation.</span>](contributing/writing-docs.md){ data-gl-icon="writing" }

@@ -56,12 +56,14 @@ extra_javascript:
 
 hooks:
   - hooks/theme.py
+  - hooks/components.py
 
 plugins:
   # The theme's search must stay first: the semantic search hooks into its search box.
   - search
-  - glassine-search:
-      sources_file: search-sources.toml
+  # Other repositories' pages are real pages of the site (hooks/components.py), so the
+  # plugin indexes them with the site's own; it gets no sources_file of its own.
+  - glassine-search
 
 markdown_extensions:
   - admonition
