@@ -1,7 +1,7 @@
 # Every Monday, moves each pin in search-sources.toml to the newest commit that changed
 # the repository's documentation folder (scripts/pin-refresh), builds the site strictly
-# with the new pins, and opens or updates one pull request. Pins still move only by a
-# reviewed pull request (decision 0012); this workflow only prepares it.
+# with the new pins, opens or updates one pull request and merges it once the docs and
+# safety checks passed on it (decision 0012); a failure leaves it open for a person.
 name: pin-refresh
 on:
   schedule:
@@ -70,7 +70,26 @@ jobs:
           else
             gh pr create --head pin-refresh --base main --title "$title" --body-file /tmp/body.md
           fi
-          [ "$APP" = true ] && exit 0
-          # github.token: the checks are started by hand on the branch (they show on the
-          # commit and in Actions, not in the pull request's checks)
-          for w in docs.yml safety.yml; do gh workflow run "$w" --ref pin-refresh; done
+          sha=$(git rev-parse HEAD)
+          # github.token: its push and pull request start no workflow run, so the checks
+          # are started by hand on the branch (they show on the commit and in Actions)
+          [ "$APP" = true ] || for w in docs.yml safety.yml; do gh workflow run "$w" --ref pin-refresh; done
+          # the pull request merges itself once docs and safety passed on this commit
+          # (decision 0012); a failure leaves it open for a person
+          for i in $(seq 1 90); do
+            sleep 20
+            runs=$(gh run list --commit "$sha" --json workflowName,status,conclusion \
+              --jq '[.[]|select(.workflowName=="docs" or .workflowName=="safety")]')
+            [ "$(echo "$runs" | jq '[.[]|.workflowName]|unique|length')" = 2 ] || continue
+            [ "$(echo "$runs" | jq '[.[]|select(.status!="completed")]|length')" = 0 ] || continue
+            break
+          done
+          echo "$runs" | jq -r '.[]|"\(.workflowName) \(.status) \(.conclusion)"'
+          if [ "$(echo "$runs" | jq '[.[]|.workflowName]|unique|length')" != 2 ] ||
+             [ "$(echo "$runs" | jq '[.[]|select(.conclusion!="success")]|length')" != 0 ]; then
+            gh pr comment pin-refresh --body "Not merged: docs or safety did not pass on $sha ([run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID))."
+            exit 1
+          fi
+          gh pr merge pin-refresh --squash --delete-branch --match-head-commit "$sha"
+          # a merge with github.token starts no push run: deploy the site by hand
+          [ "$APP" = true ] || gh workflow run docs.yml --ref main
