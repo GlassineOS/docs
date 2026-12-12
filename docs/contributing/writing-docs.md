@@ -47,8 +47,8 @@ fails it.
 To ask for a repository to be shown, open a pull request to this repository that adds an
 entry to
 [`search-sources.toml`](https://github.com/GlassineOS/docs/blob/main/search-sources.toml):
-the repository, its documentation folder and a full commit. A maintainer reviews it, and
-moving the pin later is another reviewed pull request. The repository must be public, since
+the repository, its documentation folder and a full commit. A maintainer reviews it; after
+that, the weekly pin-refresh workflow moves the pin by itself once the site still builds. The repository must be public, since
 the build fetches it without credentials and a private entry fails the build.
 
 A repository without a documentation folder of `.md` files can't be listed: the build

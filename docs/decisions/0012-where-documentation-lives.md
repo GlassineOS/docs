@@ -43,7 +43,10 @@ crosses repositories, have no single code repository to live in.
   goes in"). The build fetches each source without credentials, so a private entry fails
   the build; it is not skipped.
 - **The list of sources is a file in this repository** that the build reads as its
-  input. Pins move by reviewed pull request, as `GLASSINE_SEARCH_REF` does.
+  input. A weekly workflow moves each pin to the newest commit that changed the
+  repository's documentation folder and merges that pull request once the site builds
+  strictly and the docs and safety checks pass; a failure leaves it open for a person.
+  Adding or removing a repository is a reviewed pull request.
 
 ### The sources file
 
@@ -54,7 +57,7 @@ doesn't publish it as a page. Each `[[source]]` entry has three fields:
 |---|---|
 | `repository` | A public repository, as `GlassineOS/<name>` |
 | `folder` | Its documentation folder, relative to the repository root |
-| `commit` | The full commit to index; only a reviewed pull request changes it |
+| `commit` | The full commit to show; the weekly pin refresh moves it |
 
 This entry is an illustration, not a source:
 
@@ -95,6 +98,6 @@ it has one.
 Accepted 2026-11-14. The two questions that were open when it was proposed:
 
 - **Where the list of sources lives, and what moves its pins:** in this repository, in
-  the sources file above. Pins move by reviewed pull request.
+  the sources file above. The weekly pin refresh moves the pins once the checks pass.
 - **Whether the website's search shows other repositories' results:** yes, as results
   of the pages the site renders from them.
