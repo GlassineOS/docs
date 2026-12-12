@@ -24,8 +24,8 @@ a pull request that changes `theme/ui.ref` moves the site to it.
 
 `docs/assets/stylesheets/` holds the site's layout on top of Material and the web form:
 `glassine.css` (the structure and the White voice) and `voices.css` (the site's parts
-per voice, composed from the web form's variables, and what Editorial and Stationery
-draw differently). The Appearance panel's names and words are `theme/appearance.json`.
+per voice, composed from the web form's variables, and what Editorial, Stationery
+and Scrapbook draw differently). The Appearance panel's names and words are `theme/appearance.json`.
 
 ## Search from a terminal
 

@@ -8,7 +8,7 @@ copyright: Text CC-BY-SA-4.0 · GlassineOS is not affiliated with Onyx Internati
 
 theme:
   name: material
-  # Three voices (White, Editorial, Stationery), each with three pens, in three
+  # Four voices (White, Editorial, Stationery, Scrapbook), each with three pens, in three
   # schemes; the reader picks them in the header's Appearance panel. Colours, fonts,
   # type and spacing come from Interleaf's web form, GlassineOS/ui at the version in
   # theme/ui.ref (hooks/theme.py serves it at assets/webform/); the panel's copy is
