@@ -12,34 +12,34 @@
 [[source]]
 repository = "GlassineOS/boot"
 folder = "docs"
-commit = "bb5adca9cf88dd789d9b7bc662276fe74644cee2"
+commit = "95f8be3867c6ab9fc48510b19f877f23d021d95b"
 
 [[source]]
 repository = "GlassineOS/handwriting"
 folder = "docs"
-commit = "7276064d63757703eb5074cd3c086809b06c7a97"
+commit = "4810ab0aca3f0b9835be5815ca75a90107b28463"
 
 [[source]]
 repository = "GlassineOS/home"
 folder = "docs"
-commit = "6f69757d03366e934178a4bba3bd4a79331f683e"
+commit = "513d8f414a611b589715900c505899c23501ea6b"
 
 [[source]]
 repository = "GlassineOS/hub"
 folder = "docs"
-commit = "83c2b7eff1301715c06f58430c337a50a45a9518"
+commit = "72a256d36277cc684f9c06857523726b5d185af4"
 
 [[source]]
 repository = "GlassineOS/images"
 folder = "docs"
-commit = "dad1db3c2557cf67f4de86adef499930ba503bf5"
+commit = "1b3b44966fe0239bab62a9588e77f138fb10a202"
 
 [[source]]
 repository = "GlassineOS/search"
 folder = "docs"
-commit = "221823eee44851a8df644cea97e8dfc26a30cc95"
+commit = "dde01eaa53bd1b2e15607288a09accb748432a8f"
 
 [[source]]
 repository = "GlassineOS/shell"
 folder = "docs"
-commit = "e581af34923f2bcb53c3896788773732fa89990e"
+commit = "86ef1a5df87b663af2997bf7da6121da47379d40"
