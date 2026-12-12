@@ -5,6 +5,11 @@
 
 {% block content %}
   {{ super() }}
+  {#- Pages of other repositories' documentation folders (hooks/components.py) say where they come from. -#}
+  {% if page.meta.gl_source %}
+    {% set src = page.meta.gl_source %}
+    <p class="gl-from">From <a href="{{ src.repo_url }}">{{ src.repo }}</a> at <a href="{{ src.commit_url }}"><code>{{ src.commit }}</code></a>{% if src.view_url %} · <a href="{{ src.view_url }}">source</a> · <a href="{{ src.edit_url }}">edit</a>{% endif %}</p>
+  {% endif %}
   {% if page.previous_page or page.next_page %}
     <hr class="gl-rule-end">
     <nav class="gl-pagination{% if not page.previous_page %} gl-pagination--next-only{% endif %}" aria-label="{{ lang.t('footer') }}">

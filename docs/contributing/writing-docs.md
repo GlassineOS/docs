@@ -35,13 +35,16 @@ Where the two meet, the page here owns the design and the reasons. The repositor
 exact names and flags, and the page links to it. [Decision
 0012](../decisions/0012-where-documentation-lives.md) has the reasons.
 
-## Indexing a repository's documentation
+## Showing a repository's documentation
 
-[Decision 0012](../decisions/0012-where-documentation-lives.md) lets the search index
-cover the documentation of other public repositories. Only that repository's
-documentation folder is indexed: a README or a spec outside it is not.
+[Decision 0012](../decisions/0012-where-documentation-lives.md) puts the documentation of
+other public repositories on this site, under Components, and in the search. Only that
+repository's documentation folder is shown: a README or a spec outside it is not (links
+to them become GitHub links). Write those pages in the repository, as plain Markdown with
+relative links; the site renders them, and the build is strict, so a broken relative link
+fails it.
 
-To ask for a repository to be indexed, open a pull request to this repository that adds an
+To ask for a repository to be shown, open a pull request to this repository that adds an
 entry to
 [`search-sources.toml`](https://github.com/GlassineOS/docs/blob/main/search-sources.toml):
 the repository, its documentation folder and a full commit. A maintainer reviews it, and

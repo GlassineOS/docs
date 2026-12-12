@@ -1,4 +1,4 @@
-# 0012 — Where documentation lives, and what the search index covers
+# 0012 — Where documentation lives, and what this site shows of it
 
 ## Context
 
@@ -12,10 +12,6 @@ Two things pull apart. A reference for commands and settings goes stale unless i
 changes in the same commit as the code. The reasons behind a design, and anything that
 crosses repositories, have no single code repository to live in.
 
-0011 says the chunk IDs and the manifest's source list allow several sources. Checked
-against `GlassineOS/search` at the commit the docs CI pins, that holds for the ID format
-and the shape of the manifest, not for the build: it reads one source and writes one.
-
 ## Decision
 
 - **In this repository:** cross-cutting and explanatory documentation: architecture,
@@ -25,23 +21,34 @@ and the shape of the manifest, not for the build: it reads one source and writes
   0009).
 - **Where they meet:** the page here owns the design and the reasons. The repository owns
   exact names and flags, and the page links to it.
-- **The search index spans repositories; the pages stay where they are.** The manifest's
-  source list is extended so the docs CI can index the documentation folders of listed
-  public repositories at pinned commits. Chunk IDs take the form
-  `<repo>@<commit>:<page>#<anchor>`; the `docs@…` IDs of 0011 are this form already.
+- **The site shows the documentation folders of listed public repositories as pages of
+  its own; the files stay in their repositories.** The build fetches each listed folder
+  at its pinned commit and renders its Markdown files as pages under
+  `/components/<repo>/…`, in the navigation as the section Components (one section per
+  repository). A repository's `index.md` or `README.md` in the folder is the section's
+  first page; without one the build generates a list of the pages.
+- **The pages are indexed with the rest of the site,** as pages of the site: one entry
+  per page, results link to the rendered page, and `glassine-docs search` finds them
+  too. Chunk IDs take the form `docs@<commit>:docs/components/<repo>/<page>#<anchor>`,
+  with the commit of this repository.
+- **Every such page says where it comes from:** a line "From GlassineOS/<repo> at
+  `<short commit>`" with links to the repository, the pinned commit, the file at that
+  commit and its edit page on the repository's main branch. Edits go to the repository,
+  never to this site.
+- **Links keep working.** Links between files of the folder stay links between pages;
+  images the pages use are copied. A link that leaves the folder (a spec, the README,
+  source files) or points at a file the site doesn't carry becomes a GitHub link at the
+  pinned commit.
 - **Repositories that are not public stay out,** per 0011 ("only published documentation
   goes in"). The build fetches each source without credentials, so a private entry fails
   the build; it is not skipped.
-- **The list of sources is a file in this repository** that the docs CI reads, as the
-  build's input. The build doesn't hold the list itself. Pins move by reviewed pull
-  request, as `GLASSINE_SEARCH_REF` does.
-- **The website's search shows results from other repositories too,** not only
-  `glassine-docs search`.
+- **The list of sources is a file in this repository** that the build reads as its
+  input. Pins move by reviewed pull request, as `GLASSINE_SEARCH_REF` does.
 
 ### The sources file
 
 `search-sources.toml` at the root of this repository, outside `docs/`, so the site
-doesn't publish it. Each `[[source]]` entry has three fields:
+doesn't publish it as a page. Each `[[source]]` entry has three fields:
 
 | Field | Meaning |
 |---|---|
@@ -58,23 +65,30 @@ folder = "docs"
 commit = "<full 40-character commit>"
 ```
 
-The docs build reads the file through the `sources_file` setting of the `glassine-search`
-plugin in `mkdocs.yml`. A repository whose documentation folder has no `.md` files fails
-the build, so it is not listed until it has one.
+The hook `hooks/components.py` reads the file and fetches each folder with the fetch code
+of the search package (`glassine_docs.sources`: git at the full commit, no credentials,
+one checkout per commit in `.cache/glassine-search/sources`). The `glassine-search`
+plugin gets no `sources_file`: it would index each page a second time. A repository
+whose documentation folder has no `.md` files fails the build, so it is not listed until
+it has one.
 
 ## Consequences
 
 - One question places a page: must it change in the same commit as the code? Then it
   belongs to the code repository.
 - No page moves because of this record.
-- Search results from a repository are as old as its pinned commit, and trail the code
-  until the pin moves.
-- A README or spec outside a repository's documentation folder is not indexed.
-- The search build needed to change first: an input list of sources, a way to fetch and
-  render their pages, links that leave the site, and a worker and related pages that
-  handle more than one source. That work is
-  [GlassineOS/search#1](https://github.com/GlassineOS/search/issues/1), merged in
-  [GlassineOS/search#3](https://github.com/GlassineOS/search/pull/3).
+- Pages from a repository are as old as its pinned commit, and trail the code until the
+  pin moves.
+- A README or spec outside a repository's documentation folder is not on the site; a
+  README that sits in the folder is.
+- The site builds with `--strict`. Pages from other repositories are checked like the
+  site's own: a broken relative link in a pinned folder fails the build until the
+  repository fixes it or the pin moves.
+- Fetching and rendering is this repository's build step, not the search package's.
+  The search package's source list
+  ([GlassineOS/search#1](https://github.com/GlassineOS/search/issues/1), merged in
+  [GlassineOS/search#3](https://github.com/GlassineOS/search/pull/3)) stays available
+  for indexing without rendering, and the site doesn't use it.
 
 ## Status
 
@@ -82,8 +96,5 @@ Accepted 2026-11-14. The two questions that were open when it was proposed:
 
 - **Where the list of sources lives, and what moves its pins:** in this repository, in
   the sources file above. Pins move by reviewed pull request.
-- **Whether the website's search shows other repositories' results:** yes. The search
-  worker and the extra download that this means are part of
-  [GlassineOS/search#1](https://github.com/GlassineOS/search/issues/1).
-
-That work is released, and the docs CI pins it (`GLASSINE_SEARCH_REF`).
+- **Whether the website's search shows other repositories' results:** yes, as results
+  of the pages the site renders from them.

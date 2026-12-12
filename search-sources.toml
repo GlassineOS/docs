@@ -1,5 +1,5 @@
-# Repositories whose documentation folder the search index covers, per decision 0012.
-# Read by the docs build (mkdocs.yml: glassine-search, sources_file). Each entry is a
+# Repositories whose documentation folder the site shows (pages under /components/, also
+# searched), per decision 0012. Read by hooks/components.py. Each entry is a
 # public repository, its documentation folder and a full commit; the build fails on a
 # private or missing repository, an unknown commit, or a folder without .md files.
 # Pins move by reviewed pull request.
