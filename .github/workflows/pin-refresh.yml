@@ -35,6 +35,9 @@ jobs:
           python-version: "3.12"
       - if: steps.pins.outputs.moved == 'yes'
         run: |
+          # the search package at the commit docs.yml pins (one pin, read from there)
+          export GLASSINE_SEARCH_REF=$(sed -n 's/^  GLASSINE_SEARCH_REF: //p' .github/workflows/docs.yml)
+          test -n "$GLASSINE_SEARCH_REF"
           pip install -q -r requirements.txt -r requirements-search.txt
           mkdocs build --strict
       # the glassine-lock-refresh app's token starts the pull request's checks; github.token's
