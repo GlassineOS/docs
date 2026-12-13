@@ -243,6 +243,7 @@
 
   --gl-link-band: var(--pencil-under) 0 100% / 240px 7px repeat-x;
   --gl-link-hover: var(--pencil-under) 0 100% / 240px 9px repeat-x;
+  --gl-link-pad: 0 1px 7px; /* the squiggle clear of the letters' tails */
   --gl-mark: var(--pencil-mark) 0 0 / 100% 100% no-repeat;
 }
 

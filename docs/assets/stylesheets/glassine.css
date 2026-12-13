@@ -4,7 +4,7 @@
    One structure, four voices. White (the instrument: IBM Plex, keycap edges, a pen
    layer of hand-drawn marks), Editorial (the journal: Source Serif, rules, frames,
    small capitals), Stationery (the desk: EB Garamond, leather, gold, laid paper, all in
-   flat colours) and Scrapbook (the journal: Nunito, felt marker, pencil outlines, washi
+   flat colours) and Scrapbook (the journal: felt marker, pencil outlines, washi
    tape). This file is the structure and the White voice; voices.css composes the site's
    per-voice parts and changes the shapes for the others.
 
@@ -799,7 +799,7 @@ body {
   text-decoration-thickness: var(--gl-link-thickness);
   text-underline-offset: 4px;
   background: var(--gl-link-band);
-  padding: 0 2px;
+  padding: var(--gl-link-pad, 0 2px);
   pointer-events: none;
 }
 
@@ -1547,7 +1547,7 @@ body {
   text-decoration-thickness: var(--gl-link-thickness);
   text-underline-offset: 4px;
   background: var(--gl-link-band);
-  padding: 0 2px;
+  padding: var(--gl-link-pad, 0 2px);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
