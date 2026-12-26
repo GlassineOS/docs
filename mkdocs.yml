@@ -110,7 +110,7 @@ nav:
       - decisions/0005-versioning.md
       - decisions/0006-data-encryption.md
       - decisions/0007-recovery-mainline-twrp.md
-      - decisions/0008-bring-your-own-stock-kernel.md
+      - decisions/0008-vendor-files.md
       - decisions/0009-specs-and-acceptance.md
       - decisions/0010-root-and-deployments.md
       - decisions/0011-semantic-search.md

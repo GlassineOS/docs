@@ -166,12 +166,6 @@ The kernel keeps its log in a reserved RAM region that survives a warm reset. Wh
 vendor kernel uses such a region, GlassineOS uses the same address and layout, so each
 kernel can read the other's log. The daily boot saves what it finds.
 
-### Vendor kernel flavour
-
-A fallback flavour boots the same root file system on the device's vendor kernel
-instead of mainline. The kernel is the user's own, taken from their device and patched
-to run the GlassineOS initramfs. GlassineOS never ships a vendor kernel.
-
 ## Interfaces
 
 | Interface | Between | What |
