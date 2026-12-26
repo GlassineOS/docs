@@ -55,7 +55,7 @@ be replaced, install, and prove that it boots.
   the device and how to get out. Where the only way out needs special hardware (an
   emergency-mode cable), the plan says so before the person confirms.
 - **Vendor files never leave the device and the person's computer**
-  ([0008](0008-bring-your-own-stock-kernel.md)). The installer reads them from the device
+  ([0008](0008-vendor-files.md)). The installer reads them from the device
   and deletes its temporary copies.
 - **Where it runs:** for devices, on a computer connected to them, from Linux, Windows or a
   browser. For a PC, on the PC itself, started from removable media.
