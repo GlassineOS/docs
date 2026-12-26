@@ -39,7 +39,20 @@ every frame.
 | Panel | E Ink ED060KC1, 6 inch, 1448 × 1072 | works: a test picture, verified 2026-12-26 |
 | Panel power | TI TPS65185. The panel's VCOM voltage is stored in the chip and **differs from unit to unit**. | works, verified 2026-12-26 |
 | Waveform | 8 modes over 14 temperature ranges, on the eMMC outside the partitions. It is a vendor file: it is read from the device and never shipped. | works, verified 2026-12-26 |
-| Fast and partial refreshes | | untested |
+| Fast and partial refreshes | chosen per update by the driver of GlassineOS/linux | works, verified 2026-12-26; times below |
+
+The panel is mounted turned: held upright, its **left edge is at the top**. A portrait
+picture has to be rotated by a quarter turn.
+
+How long a refresh takes, from the request until the panel has finished (2026-12-26, at
+24 °C, one device, a kernel with debugging on):
+
+| Refresh | Time |
+|---|---|
+| Whole panel, clean (GC16) | 754 ms |
+| Small area, clean (GC16) | about 470 ms; 520 to 590 ms when the panel's supplies were off |
+| Half the panel, every pixel driven (GC16, full) | 633 ms |
+| Letter-sized box, black and white (DU) | 274 ms |
 
 !!! warning "Never copy a VCOM value from another device"
     A wrong VCOM can damage the panel. The published device tree leaves the screen off and
