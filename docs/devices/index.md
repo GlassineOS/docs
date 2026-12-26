@@ -13,24 +13,25 @@
 | Device | SoC | Tier | Page |
 |---|---|---|---|
 | Onyx Boox Note Air (1st gen) | Snapdragon 636 (sdm660 family) | testing | [Note Air](onyx-noteair/index.md) |
+| Tolino Vision 3 HD | NXP i.MX6 SoloLite | testing, from memory only | [Vision 3 HD](tolino-vision3hd/index.md) |
 
 ## Feature matrix
 
-| Feature | Note Air |
-|---|---|
-| Boot (mainline kernel) | works (2026-10-01) |
-| Display / e-ink engine | works (2026-10-01) |
-| Touch | works (2026-09-28) |
-| Pen | works (2026-09-28) |
-| Suspend / resume | works (2026-10-01) |
-| Wi-Fi | works (2026-09-28) |
-| Bluetooth | works (2026-10-01) |
-| Audio | partial: speaker works (2026-10-03), mic untested |
-| Battery / charging | works (2026-09-28) |
-| Updates | no |
-| Recovery | partial |
+| Feature | Note Air | Vision 3 HD |
+|---|---|---|
+| Boot (mainline kernel) | works (2026-10-01) | works, from memory (2026-12-26) |
+| Display / e-ink engine | works (2026-10-01) | partial: a test picture (2026-12-26) |
+| Touch | works (2026-09-28) | untested |
+| Pen | works (2026-09-28) | none known |
+| Suspend / resume | works (2026-10-01) | untested |
+| Wi-Fi | works (2026-09-28) | untested |
+| Bluetooth | works (2026-10-01) | none known |
+| Audio | partial: speaker works (2026-10-03), mic untested | none known |
+| Battery / charging | works (2026-09-28) | untested |
+| Updates | no | no |
+| Recovery | partial | no |
 
-Each cell: works, partial or no, with the date it was last verified on hardware.
+Each cell: works, partial, no or untested, with the date it was last verified on hardware.
 
 ## Adding a device
 
