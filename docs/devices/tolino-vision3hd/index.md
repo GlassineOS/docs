@@ -23,7 +23,7 @@ the part, and nothing more was tried.
 | CPU frequency | Regulators inside the SoC | no: their driver doesn't start, so the speed stays where the bootloader left it (2026-12-26) |
 | RAM | 512 MB, about 485 MB usable under Linux | works, verified 2026-12-26 |
 | Storage | eMMC, 3.7 GiB | found and read, 2026-12-26; never written |
-| Power management chip | Ricoh RC5T619 family | partial: restarts the device, verified 2026-12-26; charging and battery level untested |
+| Power management chip | Ricoh RC5T619 family | partial: found, 2026-12-26; charging and battery level untested. A restart through this chip loses the restart reason (see [Bootloader](#bootloader)), so the kernel restarts through the SoC's watchdog instead |
 | Embedded controller | Netronix, firmware version `e711` | no: the driver doesn't know this version, so the frontlight and the Home button don't work (2026-12-26) |
 | Suspend | | untested |
 
@@ -83,9 +83,40 @@ power button as well, until the light of the Home button has gone on, off and on
     Letting go of the power button too early starts the vendor's recovery. Its "Wipe data"
     and "Recover the system" delete books and settings. "Start the system" is safe.
 
-- The bootloader predates device trees: the device tree is appended to the kernel, and the
-  first root file system is built into it.
+- The bootloader predates device trees: the device tree is appended to the kernel. A separate
+  ramdisk works at `0x84000000` (verified 2026-12-26).
 - Holding the power button for 15 to 20 seconds switches a hung system off.
+
+### Starting a second system once
+
+Verified on one device on 2026-12-26: a running Linux can leave a restart reason in a register
+of the SoC (SNVS LPGPR, `0x020CC068`). The bootloader clears it before it loads anything, so it
+counts for one start only.
+
+| Bit | What starts |
+|---|---|
+| 7 | the second boot partition once; the restart after that is a normal one |
+| 8 | the fastboot mode, without the buttons |
+
+The register survives a reset by the SoC's watchdog, not a restart through the power management
+chip. This is what online updates with a new kernel will use: a kernel that is restarted without
+having been confirmed leaves the old one in place. Not tested yet: a kernel that hangs, which
+needs an armed watchdog.
+
+### What it expects on the storage
+
+Read from the bootloader's program, not tried:
+
+- The partition table is an MBR; a GPT isn't understood. The boot partition is number 1, the one
+  for a single start (the vendor's recovery) number 2. Their place and size are free.
+- If the boot partition is missing or damaged, the fastboot mode starts.
+- The kernel's command line in the boot image must stay under about 150 characters and 12 words.
+  The bootloader adds its own words in a small buffer and doesn't check the length.
+
+!!! danger "The first 38,912 sectors can't be replaced"
+    Sectors 0 to 38911 hold the bootloader, the serial number, the hardware description, the
+    panel's waveform and the start logo. Only the partition entries in the first sector may
+    ever change. Never run `fastboot erase userdata`: the bootloader then orders a wipe.
 
 ## Repositories
 
