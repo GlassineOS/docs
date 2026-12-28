@@ -81,8 +81,9 @@ be replaced, install, and prove that it boots.
   is shaped for many devices from the start.
 - The Note Air's recipes must be expressed as steps of the Android-bootloader backend, each
   with its escape.
-- Where a device has one recovery partition and keeps stock Android, the backend has to
-  give the secondary recovery its own place to start from.
+- Where a device keeps stock Android, the backend gives the GlassineOS recovery a
+  partition of its own and leaves `recovery` to the other system
+  ([0007](0007-recovery-mainline-twrp.md)).
 
 ## Status
 

@@ -36,10 +36,15 @@ vendor never published that kernel's source.
 ## Consequences
 
 - PCs and devices get the same recovery, so it is built and tested once.
-- A device with one recovery partition that keeps stock Android needs a second place to
-  start TWRP from; its backend provides it ([0014](0014-installation-and-provisioning.md)).
+- A device that keeps stock Android needs two places to start a recovery from. The stock
+  `recovery` partition stays the other system's, so Android's own "restart to recovery"
+  and its updates reach the recovery they expect. The GlassineOS recovery gets a partition
+  of its own, `glassine-recovery`, which the boot loader starts when the GlassineOS loader
+  asks for the recovery; without a usable image there, it starts `recovery`. The device's
+  backend creates it ([0014](0014-installation-and-provisioning.md)). A device without a
+  second system can use its one recovery partition.
 - The GlassineOS recovery needs its own e-ink user interface, small enough to start fast.
 
 ## Status
 
-Accepted 2026-10-03, revised 2026-11-12.
+Accepted 2026-10-03, revised 2026-11-12 and 2026-12-28 (where each recovery lives).
