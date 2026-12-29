@@ -47,4 +47,5 @@ vendor never published that kernel's source.
 
 ## Status
 
-Accepted 2026-10-03, revised 2026-11-12 and 2026-12-28 (where each recovery lives).
+Accepted 2026-10-03, revised 2026-11-12 and 2026-12-28 (where each recovery lives). Both
+recoveries run side by side on the Note Air since 2026-12-29.

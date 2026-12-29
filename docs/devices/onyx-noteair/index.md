@@ -81,7 +81,9 @@ in reserved RAM.
 
 **PBL** (boot ROM) → **XBL** (Qualcomm, closed source: reads the partition table, checks
 the bootloader's signature) → **ABL** (the Android bootloader, a UEFI application in the
-`abl` partition) → **Linux**, from `boot_a`, `boot_b` or `recovery`.
+`abl` partition) → **Linux**, from `boot_a`, `boot_b`, `recovery` or `glassine-recovery`.
+On a normal start, the GlassineOS ABL first runs the GlassineOS loader from
+`glassine-boot`, which answers what to start.
 
 - **Secure boot is not enforced.** The bootloader is unlocked and the secure-boot fuses
   are not blown. Even the stock ABL is signed with Qualcomm's public test keys, so XBL
@@ -99,6 +101,8 @@ the bootloader's signature) → **ABL** (the Android bootloader, a UEFI applicat
   | `fastboot oem reboot-edl`, `fastboot oem reboot-recovery` | Reach EDL and recovery from fastboot |
   | Separate `recovery` partition also boots on an A/B layout | Stock A/B bootloaders only boot `boot_<slot>` |
   | System partition and its verity device follow the slot | Stock code hard-wired slot A's system partition |
+  | The GlassineOS loader runs on every normal start | It counts starts, shows the start menu and can ask for the recovery. Without a valid answer, the ABL starts the active slot |
+  | The loader's recovery is `glassine-recovery` | The GlassineOS recovery and TWRP each keep a partition ([Two recoveries](#two-recoveries)) |
 
 - **Boot images** use the Android boot image format, header version 0, page size 4096,
   with a gzip-compressed kernel and the device tree appended to it. The ABL selects the
@@ -184,7 +188,8 @@ to 64 entries. *Verified on hardware 2026-06-02.*
 | Renamed, same position | 8 `boot` → `boot_a`, 10 `system` → `system_a`, 11 `vendor` → `vendor_a` |
 | Shrunk | 48 `userdata` now ends at sector 53009407: 20.18 GiB. Android keeps its data here; GlassineOS keeps `/home` here too. |
 | New | 49 `boot_b` (start 53009408, 64 MiB): GlassineOS kernel · 50 `system_b` (start 53140480, 3 GiB): GlassineOS root file system · 51 `vendor_b` (start 59431936, 800 MiB): copy of `vendor_a` |
-| Unchanged | everything else, including the unsuffixed 9 `recovery` (TWRP, or a one-time test boot) |
+| New, in gaps of the stock table | 52 `glassine-boot` (start 8454144, 16 MiB): the GlassineOS loader and its record · 53 `glassine-recovery` (start 10486784, 63.5 MiB): the GlassineOS recovery. *Verified on hardware 2026-12-29.* |
+| Unchanged | everything else, including the unsuffixed 9 `recovery` (TWRP) |
 
 The layout GlassineOS will install is not final (see [Decisions](../../decisions/index.md)).
 
@@ -195,7 +200,7 @@ The layout GlassineOS will install is not final (see [Decisions](../../decisions
 `onyxconfig`, `sec`, `storsec`, `splash`. The partitions marked unit-specific hold data
 that exists only on this device and cannot be recreated. `onyxconfig` survives a data
 wipe; leave it alone. Writable during installation and development: `boot*`, `system*`,
-`vendor*`, `recovery`, `userdata`, `misc`, `abl`.
+`vendor*`, `recovery`, `glassine-boot`, `glassine-recovery`, `userdata`, `misc`, `abl`.
 
 ### Slots
 
@@ -222,6 +227,7 @@ How this device maps onto the [boot flow](../../architecture/boot-flow.md):
 | GlassineOS slot | slot B, pinned: kernel in `boot_b`, root file system on `system_b` |
 | Vendor slot | slot A: stock Android 10 |
 | Test partition | `recovery` (holds either a test image or TWRP, not both) |
+| GlassineOS recovery | `glassine-recovery`, started when the loader asks for it |
 | One-shot request | PMIC reboot reason, cleared by the ABL after reading |
 | Way in without an OS | cover closed at power-on → fastboot |
 | Role marker | `skip_initramfs`, which the ABL adds on normal boots but not on recovery boots. The GlassineOS kernel drops the other Android arguments the ABL adds and keeps this one in a renamed form. |
@@ -249,7 +255,8 @@ Device-specific early services:
 |---|---|---|
 | Normal boot | Power on | Boots the active slot |
 | Fastboot | Close the cover, then power on and hold about 3 s. From Linux: `reboot bootloader` (*untested*) | Bootloader commands; needs no working OS. Only with the GlassineOS bootloader. *Cover route verified 2026-10-04.* |
-| Recovery | `reboot recovery` (Linux), `adb reboot recovery` (Android), `fastboot oem reboot-recovery` | Boots the `recovery` partition once |
+| GlassineOS recovery | Power › Restart into › Start menu, then the recovery | Repairs GlassineOS ([Two recoveries](#two-recoveries)). *Verified 2026-12-29.* |
+| TWRP (Android's recovery) | "Android recovery" on the GlassineOS recovery's Restart page, `reboot recovery` (Linux), `adb reboot recovery` (Android), `fastboot oem reboot-recovery` | Boots the `recovery` partition once |
 | EDL (USB `05c6:9008`) | `adb reboot edl` from Android, or `fastboot oem reboot-edl` | Qualcomm emergency download: read and write any partition |
 | Crash dump (USB `05c6:900e`) | Only after a crash | Read the RAM; cannot write anything |
 
@@ -258,6 +265,39 @@ on this device.
 
 A **long press** on power (about 13 s) is a reset, not a way to stay off: the device turns
 off and boots again.
+
+### Two recoveries
+
+The device keeps a recovery for each system
+([0007](../../decisions/0007-recovery-mainline-twrp.md)):
+
+| | GlassineOS recovery | TWRP |
+|---|---|---|
+| Partition | `glassine-recovery` | `recovery` |
+| For | GlassineOS: start another deployment, roll back, reset, delete a deployment, collect diagnostics | Android: its partitions, packages and backups |
+| Started by | the GlassineOS loader (start menu, or too many failed starts) | every request for "recovery": Linux, Android, the boot control block, fastboot |
+| Leads to the other | Restart › Android recovery | Reboot › System starts GlassineOS |
+
+In the GlassineOS recovery, touch and the power key both work: a short press moves, holding
+it chooses. Left alone, it restarts normally after 10 minutes. How it works is in
+[the images repository](https://github.com/GlassineOS/images/blob/main/docs/recovery.md).
+
+*Verified on hardware 2026-12-29:* the normal start, the start menu to the GlassineOS
+recovery, touch and the pages on the panel, the restart from there into TWRP, and from TWRP
+back to GlassineOS.
+*From source, untested on hardware:* a rollback, a reset and the diagnostics in the
+GlassineOS recovery, and the ABL's fallback to `recovery` when `glassine-recovery` is
+missing or holds no usable image.
+
+If the GlassineOS recovery starts and then hangs, hold the power button until the device
+resets; the next start is a normal one. TWRP stays reachable without it: cover closed at
+power-on → fastboot, open the cover, then `fastboot oem reboot-recovery` as the first
+command.
+
+!!! warning "The installer still writes `recovery`"
+    A fresh installation with today's installer puts the GlassineOS recovery into
+    `recovery`, over TWRP or the stock recovery. Back up `recovery` first. Writing that
+    copy back brings TWRP back, and takes the GlassineOS recovery away again.
 
 ### Fastboot
 
@@ -335,11 +375,11 @@ about 2 minutes; unplug and replug if it stalls after "sahara"), then long-press
 
 | Step | How to undo it |
 |---|---|
-| Bootloader replaced | Write the previous bootloader (or the stock one from your backup) over EDL |
+| Bootloader replaced | Write the previous bootloader (or the stock one from your backup) over EDL. If fastboot still starts, TWRP can write it to `abl` too |
 | Partition table changed | Write the saved partition table back from Linux with `dd`, backup copy first, then the primary; read both back before rebooting |
 | Default slot changed | Pin the other slot again (from Linux or Android) |
 | New Linux boot image | The previous image is kept and can be written back |
-| Recovery replaced | Write TWRP back to `recovery` |
+| Recovery replaced | Write TWRP back to `recovery`, or the GlassineOS recovery's image to `glassine-recovery` |
 | Anything else | Restore the full backup over EDL. **Make a full backup of every partition before the first change.** |
 
 - **Boots into recovery every time:** a stale request in the boot control block (left by
@@ -368,7 +408,7 @@ released. The per-component detail is in [Hardware](#hardware).
 | GPU | partial | 2026-09-29 | browser hardware rendering faults |
 | Orientation sensor | works | 2026-10-12 | — |
 | Updates | no | — | no update mechanism yet |
-| Recovery | partial | 2026-06-08 | TWRP (vendor kernel) works and can be put back; the recovery partition currently serves test boots; a mainline recovery is planned |
+| Recovery | partial | 2026-12-29 | the GlassineOS recovery and TWRP start side by side ([Two recoveries](#two-recoveries)); rollback, reset and diagnostics not used on the device yet |
 | kexec | no | 2026-09-27 | the one attempt hung |
 
 ## Pitfalls
