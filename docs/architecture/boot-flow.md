@@ -182,8 +182,9 @@ kernel can read the other's log. The daily boot saves what it finds.
 - **Installed partition layout.** Devices run a development layout today.
 - **Recovery.** Decided: the GlassineOS recovery stays permanently in a partition of its own
   (`glassine-recovery` on the Note Air), next to the other system's in `recovery`
-  ([0007](../decisions/0007-recovery-mainline-twrp.md)). No device has it yet. And new kernels get their test boot through the device's kernel
-  hand-off method instead ([0010](../decisions/0010-root-and-deployments.md)). Until that works, kernel
+  ([0007](../decisions/0007-recovery-mainline-twrp.md)). Running on the Note Air since
+  2026-12-29 ([Two recoveries](../devices/onyx-noteair/index.md#two-recoveries)). New
+  kernels get their test boot through the device's kernel hand-off method instead ([0010](../decisions/0010-root-and-deployments.md)). Until that works, kernel
   updates pause, and the test boot described above is a development flow only.
 - **Updates.** Decided: deployments on read-only bases, each tried before it counts
   ([Root file system and deployments](root-and-deployments.md)). Running on the Note Air
